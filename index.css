@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 html, body {
   width: 100%;
@@ -13,15 +13,41 @@ body {
   background-color: #000;
 }
 
+/* ===============================
+   HERO + VIDEO CONTAINER
+================================ */
 .nav-image {
-    width: 100%;
-    height: 100vh;
-    background-image: url('https://images.pexels.com/photos/159298/gears-cogs-machine-machinery-159298.jpeg');
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
 }
-/* NAVBAR */
+
+/* Background Video */
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: -2;
+}
+
+/* Dark overlay for readability */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
 .navbar {
   position: absolute;
   top: 0;
@@ -33,6 +59,7 @@ body {
   z-index: 10;
 }
 
+/* Logo */
 .logo {
   font-size: 28px;
   font-weight: bold;
@@ -40,45 +67,54 @@ body {
 }
 
 .logo span {
-  color: #fff;
+  color: #ffffff;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
 }
 
 .nav-links a {
-  margin: 0 15px;
-  color: #fff;
+  margin: 0 18px;
+  color: #ffffff;
   text-decoration: none;
   font-size: 16px;
+  transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
   color: #ff2e2e;
 }
 
-/* HERO SECTION */
-.hero {
-  height: 100vh;
-  background: url("4f07bfe5-9e54-40b8-ab4c-8e98830641d5.png") center/cover no-repeat;
-  position: relative;
-  display: flex;
-  align-items: center;
+/* Menu Icon (Mobile) */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: #ffffff;
+  cursor: pointer;
 }
 
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+/* ===============================
+   HERO CONTENT
+================================ */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
 }
 
 .hero-content {
-  position: relative;
   padding-left: 80px;
   max-width: 900px;
 }
 
 .hero-content h1 {
   font-size: 64px;
-  color: #fff;
   font-weight: 500;
+  color: #ffffff;
   line-height: 1.2;
 }
 
@@ -87,130 +123,213 @@ body {
   font-weight: 600;
 }
 
-.menu-icon {
-  display: none;
-  font-size: 28px;
-  color: #fff;
-  cursor: pointer;
-}
-
-/* RESPONSIVE */
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
 @media (max-width: 900px) {
+
+  .navbar {
+    padding: 20px 30px;
+  }
+
   .menu-icon {
     display: block;
   }
 
-  .desktop-btn {
-    display: none;
-  }
-
   .nav-links {
+    width: 100%;
     position: absolute;
-    top: 70px;
+    top: 75px;
     right: 20px;
-    background: rgba(0, 0, 0, 0.95);
+    background-color: rgba(0, 0, 0, 0.95);
     flex-direction: column;
-    padding: 15px;
+    align-items: center;
+    padding: 15px 20px;
     display: none;
+    border-radius: 6px;
   }
 
   .nav-links a {
     margin: 10px 0;
+    font-size: 15px;
   }
 
   .nav-links.active {
     display: flex;
+  }
+
+  .hero-content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 32px;
   }
 }
 
 /* ---------------------------------- */
 
 /* SECTION */
-.categories {
-  padding: 50px 60px;
-  background: white;
+.categories-hero {
+  padding: 70px 60px;
+  background-color: #ffffff;
+}
+
+/* ===============================
+   GRID LAYOUT
+================================ */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ===============================
+   CATEGORY CARD
+================================ */
+.category-card {
+  position: relative;
+  height: 420px;
+  border-radius: 8px;
   overflow: hidden;
-}
-
-.categories h2 {
-  font-size: 28px;
-  margin-bottom: 30px;
-}
-
-/* FLEX CONTAINER */
-/* FLEX SCROLLER */
-.cards {
-  display: flex;
-  gap: 25px;
-  overflow-x: auto;
-  padding: 10px 0 20px;
-  scroll-behavior: smooth;
-  box-sizing: border-box;
-  max-width: 100%;
-}
-
-
-/* hide scrollbar */
-.cards::-webkit-scrollbar {
-  display: none;
-}
-.cards {
-  scrollbar-width: none;
-}
-
-
-/* CARD */
-.card {
-  flex: 0 0 auto; /* 🔑 prevents flex stretching */
-  min-width: 180px;
-  height: 248px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-}
-
-
-/* IMAGE */
-.card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
+  cursor: pointer;
   transition: transform 0.4s ease;
 }
 
-/* TEXT */
-.card p {
-  padding: 18px;
-  text-align: center;
+.category-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ===============================
+   IMAGE
+================================ */
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===============================
+   DARK OVERLAY
+================================ */
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.15)
+  );
+  z-index: 1;
+}
+
+/* ===============================
+   CONTENT ON IMAGE
+================================ */
+.category-content {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  right: 28px;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.category-content h3 {
+  font-size: 22px;
   font-weight: 600;
-  font-size: 16px;
+  margin-bottom: 8px;
+  line-height: 1.3;
 }
 
-/* HOVER EFFECT */
-.card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+/* hidden text initially */
+.category-content p {
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
 }
 
-.card:hover img {
-  transform: scale(1.1);
+/* show text on hover */
+.category-card:hover .category-content p {
+  opacity: 1;
+  max-height: 120px;
 }
 
-.cards {
-  animation: slideIn 1.2s ease;
+/* ===============================
+   VIEW MORE BUTTON
+================================ */
+.view-more-wrap {
+  text-align: center;
+  margin-top: 40px;
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
+.view-more-wrap button {
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  background-color: #000000;
+  color: #ffffff;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.view-more-wrap button:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 1024px) {
+  .categories-hero {
+    padding: 40px;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-card {
+    height: 360px;
   }
 }
 
+@media (max-width: 600px) {
+  .categories-hero {
+    padding: 30px 20px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    height: 280px;
+  }
+
+  .category-content h3 {
+    font-size: 20px;
+  }
+
+  .category-content p {
+    font-size: 13px;
+  }
+}
 
 /* ------------------------------------ */
 
@@ -410,6 +529,14 @@ body {
   transform: scale(1.08);
 }
 
+.clients-container {
+  cursor: grab;
+}
+
+.clients-container:hover {
+  cursor: grabbing;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .clients-container {
@@ -553,3 +680,4 @@ body {
     gap: 10px;
   }
 }
+

@@ -11,23 +11,32 @@
 <body>
     <!-- NAVBAR -->
     <section class="nav-image">
+    <!-- BACKGROUND VIDEO -->
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="Video/WhatsApp Video 2026-01-12 at 8.15.48 PM.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+        </video>
+
+        <!-- DARK OVERLAY -->
+        <div class="video-overlay"></div>
+
+        <!-- NAVBAR -->
         <header class="navbar" data-aos="fade-down" data-aos-duration="1500">
             <div class="logo">Nor<span>Mec</span></div>
 
             <nav class="nav-links" id="navLinks">
-                <a href="#">Products</a>
-                <a href="#">News</a>
-                <a href="#">About</a>
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="products.html">Products</a>
                 <a href="#">Services</a>
+                <a href="contact.html">Contact</a>
             </nav>
 
             <div class="menu-icon" id="menuIcon">☰</div>
         </header>
 
-        <!-- HERO SECTION -->
+        <!-- HERO CONTENT -->
         <section class="hero">
-            <div class="overlay"></div>
-
             <div class="hero-content" data-aos="fade-right" data-aos-duration="1500">
             <h1>
                 Splicing presses and cutting machines,
@@ -37,12 +46,12 @@
         </section>
     </section>
 
-    <section class="categories">
-        <h2 data-aos="fade-right" data-aos-duration="2000">Featured Categories</h2>
+    <section class="categories-hero">
+    <div class="category-grid" id="categoryGrid"></div>
 
-        <div class="cards" id="cards" data-aos="fade-down" data-aos-duration="1500">
-        <!-- Cards injected by JS -->
-        </div>
+    <div class="view-more-wrap">
+        <button id="viewMoreBtn">View More</button>
+    </div>
     </section>
 
     <section class="experience">
@@ -87,7 +96,7 @@
   </section>
 
   <section class="racer-section">
-    <h2 class="racer-title" data-aos="fade-down" data-aos-duration="1500">WORKING WITH RACER</h2>
+    <h2 class="racer-title" data-aos="fade-down" data-aos-duration="1500">WORKING WITH NorMec</h2>
     <div class="racer-underline"></div>
 
     <p class="racer-description" data-aos="fade-down" data-aos-duration="1500">
@@ -109,7 +118,7 @@
     <footer class="footer">
         <!-- Top Row -->
         <div class="footer-top">
-            <div class="logo" data-aos="fade-right" data-aos-duration="1500">kyndryl<span>.</span></div>
+            <div class="logo" data-aos="fade-right" data-aos-duration="1500">NorMec</div>
 
             <div class="social" data-aos="fade-left" data-aos-duration="1500">
             <i class="fab fa-linkedin-in"></i>
@@ -177,9 +186,10 @@
         </div>
 
         <div class="copyright">
-            © 2026 Kyndryl Inc. All rights reserved
+            © 2026 NorMec Inc. All rights reserved
         </div>
     </footer>
+    
     <script src="index.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
